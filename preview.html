@@ -3,32 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Post Preview</title>
+    <title>Post Preview – The INKWELL</title>
     <link rel="stylesheet" href="styles.css" />
+    <style>
+        header { text-align: center; }
+        .container h1 { text-align: center; }
+    </style>
 </head>
 <body>
+    <header>
+        <a href="signup.html" class="wordmark">The INKWELL</a>
+        <span class="tagline">Your words, your world</span>
+    </header>
+
     <div class="container">
-      <h1>Post Preview</h1>
-      <p style="color:#5a5570; font-size:0.85rem;">This is how your published post will look to readers.</p>
+        <h1>Post Preview</h1>
+        <p style="color:#5a5570; font-size:0.85rem;">This is exactly how your post will look to readers.</p>
 
-      <div class="card">
-        <div style="background: linear-gradient(135deg, #1e1230, #0a1a2e); border-radius:8px; height:200px; display:flex; align-items:center; justify-content:center; margin-bottom:15px; color:#5a5570;">
-           Your Featured Image
+        <div class="card">
+            <img id="previewImg" src="" alt="Featured Image" style="display:none; width:100%; border-radius:8px; margin-bottom:15px;">
+            <p style="color:#9b72cf; font-size:0.8rem; margin-bottom:6px;">📂 <span id="previewTopic"></span> &nbsp;|&nbsp; 📅 <span id="previewDate"></span></p>
+            <h2 id="previewTitle" style="margin-bottom:12px;"></h2>
+            <p id="previewContent" style="white-space: pre-wrap;"></p>
+            <hr style="border-color:#333; margin:15px 0;">
+            <p><small>💬 Comments: <span id="previewComments"></span> &nbsp;|&nbsp; 🏷️ Status: <span id="previewStatus"></span></small></p>
         </div>
-        <p style="color:#9b72cf; font-size:0.8rem; margin-bottom:6px;">📂 Category &nbsp;|&nbsp; 📅 Publish Date</p>
-        <h2 style="margin-bottom:10px;">Your Post Title Will Appear Here</h2>
-        <p>Your post content will be displayed here. This is a preview of how your writing will look once published — with your chosen font, colors, and spacing all applied automatically.</p>
-        <p>Readers will see everything formatted just like this paragraph, making it easy and comfortable to read.</p>
-        <hr style="border-color:#333; margin:15px 0;">
-        <p><small>💬 Comments &nbsp;|&nbsp; 🏷️ Status: Published</small></p>
-      </div>
 
-      <br>
-      <div style="text-align:center;">
-        <a href="blog.html"><button type="button">← Edit Post</button></a>
-        &nbsp;
-        <a href="post.html"><button type="button" style="background: linear-gradient(90deg, #7b4fa6, #3a7bd5); color:white; border:none;">Confirm & Publish</button></a>
-      </div>
+        <br>
+        <div style="text-align:center;">
+            <a href="blog.html"><button type="button">← Edit Post</button></a>
+            &nbsp;
+            <a href="submitted.html"><button type="button" style="background: linear-gradient(90deg, #7b4fa6, #3a7bd5); color:white; border:none;">Confirm & Publish</button></a>
+        </div>
     </div>
+
+    <script>
+        const p = new URLSearchParams(window.location.search);
+        document.getElementById('previewTitle').textContent    = p.get('title') || '';
+        document.getElementById('previewTopic').textContent    = p.get('topic') || '';
+        document.getElementById('previewContent').textContent  = p.get('content') || '';
+        document.getElementById('previewDate').textContent     = p.get('date') || '';
+        document.getElementById('previewStatus').textContent   = p.get('status') || '';
+        document.getElementById('previewComments').textContent = p.get('comments') || '';
+
+        const img = p.get('img');
+        if (img) {
+            const el = document.getElementById('previewImg');
+            el.src = decodeURIComponent(img);
+            el.style.display = 'block';
+        }
+    </script>
 </body>
 </html>

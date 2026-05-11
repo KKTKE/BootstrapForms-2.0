@@ -3,22 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign In</title>
+    <title>Sign In – The INKWELL</title>
     <link rel="stylesheet" href="styles.css" />
+    <style>
+        header { text-align: center; }
+        .card-header, .card-header h1, .card-header p { text-align: center; }
+        .container h1 { text-align: center; }
+    </style>
 </head>
 <body>
-    <div class="container">
-      <h1>Sign In</h1>
-      <div class="card">
-        <form action="blog.html">
-            <label for="email">Email</label><br>
-            <input type="email" placeholder="Enter your Email" required><br><br>
-            <label for="password">Password</label><br>
-            <input type="password" placeholder="Enter your Password" required><br><br>
-            <button type="submit">Sign In</button>
-        </form>
-      </div>
-      <p><small>Don't have an account? <a href="signup.html">Sign up here</a></small></p>
-    </div>
+    <header>
+        <a href="signup.html" class="wordmark">The INKWELL</a>
+        <span class="tagline">Your words, your world</span>
+    </header>
+
+    <main>
+        <section class="card-header">
+            <h1>Welcome back</h1>
+            <p>Join thousands of writers sharing their stories.</p>
+        </section>
+        <div class="container">
+            <h1>Sign In</h1>
+            <div class="card">
+                <form action="blog.html">
+                    <label for="email">Email</label><br>
+                    <input type="email" id="email" placeholder="Enter your Email" required><br><br>
+                    <label for="password">Password</label><br>
+                    <input type="password" id="password" placeholder="Enter your Password" required><br><br>
+                    <button type="submit">Sign In</button>
+                </form>
+            </div>
+            <p><small>Don't have an account? <a href="signup.html">Sign up here</a></small></p>
+        </div>
+    </main>
 </body>
 </html>

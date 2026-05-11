@@ -3,19 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BlogPost</title>
+    <title>New Post – The INKWELL</title>
     <link rel="stylesheet" href="styles.css" />
+    <style>
+        header { text-align: center; }
+        .card-header, .card-header h1, .card-header p { text-align: center; }
+    </style>
 </head>
 <body>
-    <div class="container">
+    <header>
+        <a href="signup.html" class="wordmark">The INKWELL</a>
+        <span class="tagline">Your words, your world</span>
+    </header>
 
-      <h1>Create a Post</h1>
-      <div class="card">
-        <form action="preview.html">
+    <main class="wide">
+        <section class="card-header">
+            <h1>Write a new post</h1>
+            <p>Share your ideas with the Inkwell community.</p>
+        </section>
+
+        <form onsubmit="goToPreview(event)">
             <label for="title">Post Title: </label>
             <input type="text" id="title" placeholder="Enter your Post Title" required><br><br>
             <label for="topic">Category: </label>
-            <select name="topic" id="topic" required>
+            <select id="topic" required>
                 <option value="">Select your topic of interest</option>
                 <option value="Cars">Cars</option>
                 <option value="Food and Drinks">Food and Drinks</option>
@@ -48,19 +59,42 @@
 
             <label>Draft </label>
             <label class="switch">
-              <input type="checkbox">
-              <span class="slider"></span>
+                <input type="checkbox" id="draft">
+                <span class="slider"></span>
             </label>
             <label> Publish</label><br><br>
             <label>Allow Commenting: </label>
-            <input type="checkbox" style="width:auto" checked><br><br>
+            <input type="checkbox" id="commenting" style="width:auto" checked><br><br>
             <label for="date">Publish Date: </label>
-            <input type="datetime-local" required><br><br>
+            <input type="datetime-local" id="date" required><br><br>
             <button type="submit">Preview Post</button>
         </form>
-      </div>
 
-      <p><small><a href="signup.html">← Back to Sign Up</a> | <a href="signin.html">Sign In instead</a></small></p>
-    </div>
+        <p><small><a href="signup.html">← Back to Sign Up</a> | <a href="signin.html">Sign In instead</a></small></p>
+    </main>
+
+    <script>
+        function goToPreview(e) {
+            e.preventDefault();
+            const title    = encodeURIComponent(document.getElementById('title').value);
+            const topic    = encodeURIComponent(document.getElementById('topic').value);
+            const content  = encodeURIComponent(document.getElementById('content').value);
+            const date     = encodeURIComponent(document.getElementById('date').value);
+            const status   = document.getElementById('draft').checked ? 'Draft' : 'Published';
+            const comments = document.getElementById('commenting').checked ? 'Yes' : 'No';
+
+            const file = document.getElementById('featuredImage').files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    const img = encodeURIComponent(ev.target.result);
+                    window.location.href = `preview.html?title=${title}&topic=${topic}&content=${content}&date=${date}&status=${status}&comments=${comments}&img=${img}`;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                window.location.href = `preview.html?title=${title}&topic=${topic}&content=${content}&date=${date}&status=${status}&comments=${comments}`;
+            }
+        }
+    </script>
 </body>
 </html>
