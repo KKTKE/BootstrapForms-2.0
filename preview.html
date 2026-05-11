@@ -38,19 +38,23 @@
     </div>
 
     <script>
-        const p = new URLSearchParams(window.location.search);
-        document.getElementById('previewTitle').textContent    = p.get('title') || '';
-        document.getElementById('previewTopic').textContent    = p.get('topic') || '';
-        document.getElementById('previewContent').textContent  = p.get('content') || '';
-        document.getElementById('previewDate').textContent     = p.get('date') || '';
-        document.getElementById('previewStatus').textContent   = p.get('status') || '';
-        document.getElementById('previewComments').textContent = p.get('comments') || '';
+        const raw = sessionStorage.getItem('inkwellPost');
+        if (raw) {
+            const post = JSON.parse(raw);
+            document.getElementById('previewTitle').textContent    = post.title    || '';
+            document.getElementById('previewTopic').textContent    = post.topic    || '';
+            document.getElementById('previewContent').textContent  = post.content  || '';
+            document.getElementById('previewDate').textContent     = post.date     || '';
+            document.getElementById('previewStatus').textContent   = post.status   || '';
+            document.getElementById('previewComments').textContent = post.comments || '';
 
-        const img = p.get('img');
-        if (img) {
-            const el = document.getElementById('previewImg');
-            el.src = decodeURIComponent(img);
-            el.style.display = 'block';
+            if (post.img) {
+                const el = document.getElementById('previewImg');
+                el.src = post.img;
+                el.style.display = 'block';
+            }
+        } else {
+            document.querySelector('.card').innerHTML = '<p style="text-align:center; color:#9b72cf;">No post data found. <a href="blog.html">Go back and fill in your post.</a></p>';
         }
     </script>
 </body>

@@ -76,23 +76,29 @@
     <script>
         function goToPreview(e) {
             e.preventDefault();
-            const title    = encodeURIComponent(document.getElementById('title').value);
-            const topic    = encodeURIComponent(document.getElementById('topic').value);
-            const content  = encodeURIComponent(document.getElementById('content').value);
-            const date     = encodeURIComponent(document.getElementById('date').value);
-            const status   = document.getElementById('draft').checked ? 'Draft' : 'Published';
-            const comments = document.getElementById('commenting').checked ? 'Yes' : 'No';
+
+            const postData = {
+                title:    document.getElementById('title').value,
+                topic:    document.getElementById('topic').value,
+                content:  document.getElementById('content').value,
+                date:     document.getElementById('date').value,
+                status:   document.getElementById('draft').checked ? 'Published' : 'Draft',
+                comments: document.getElementById('commenting').checked ? 'Yes' : 'No',
+                img:      null
+            };
 
             const file = document.getElementById('featuredImage').files[0];
             if (file) {
                 const reader = new FileReader();
                 reader.onload = function(ev) {
-                    const img = encodeURIComponent(ev.target.result);
-                    window.location.href = `preview.html?title=${title}&topic=${topic}&content=${content}&date=${date}&status=${status}&comments=${comments}&img=${img}`;
+                    postData.img = ev.target.result;
+                    sessionStorage.setItem('inkwellPost', JSON.stringify(postData));
+                    window.location.href = 'preview.html';
                 };
                 reader.readAsDataURL(file);
             } else {
-                window.location.href = `preview.html?title=${title}&topic=${topic}&content=${content}&date=${date}&status=${status}&comments=${comments}`;
+                sessionStorage.setItem('inkwellPost', JSON.stringify(postData));
+                window.location.href = 'preview.html';
             }
         }
     </script>
